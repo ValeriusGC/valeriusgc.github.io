@@ -39,6 +39,10 @@ export function applyTextToDom(strings) {
   }
   const video = document.getElementById('heroVideo');
   if (video && strings.live) video.setAttribute('aria-label', strings.live);
+  const mixNames = [strings.mixNameOne, strings.mixNameTwo, strings.mixNameThree];
+  document.querySelectorAll('#mixes .card img').forEach((img, i) => {
+    if (mixNames[i]) img.alt = mixNames[i];
+  });
 }
 
 /**
